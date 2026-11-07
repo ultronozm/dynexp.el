@@ -17,11 +17,8 @@ Then add the following to your [[https://www.emacswiki.org/emacs/InitFile][init 
 #+begin_src elisp
 (use-package dynexp
   :after latex
-  :hook (LaTeX-mode . dynexp-latex-setup)
-  :bind
-  (:map LaTeX-mode-map
-        ("SPC" . dynexp-space)
-        ("TAB" . dynexp-next))
+  :hook ((LaTeX-mode . dynexp-mode)
+         (LaTeX-mode . dynexp-latex-setup))
   :config
   (let ((file (expand-file-name
                "lisp/dynexp-abbrev.el"
@@ -33,6 +30,12 @@ You might wish to copy the "dynexp-abbrev.el" file provided by the package to yo
 =(quietly-read-abbrev-file "~/path/to/dynexp/lisp/dynexp-abbrev.el")=.
 
 * Usage
+Enable =dynexp-mode= in a buffer to bind =SPC= to =dynexp-space= and =TAB=
+to =dynexp-next=.  This also enables =abbrev-mode=; disabling =dynexp-mode=
+restores the usual keys while leaving ordinary abbrev expansion enabled.
+The mode uses the buffer's existing abbrev tables and works in other major
+modes as well as LaTeX.  It does not enable TeX structural editing.
+
 This package makes use of Emacs's built-in [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Abbrevs.html][abbrevs]] feature, which expands words, called /abbrevs/, into some different text, called the /expansion/ of the abbrev.  Quoting from this most recent link:
 #+begin_quote
 For example, you might define =foo= as an abbrev expanding to =find outer otter=. Then you could insert =find outer otter= into the buffer by typing =f o o SPC=.

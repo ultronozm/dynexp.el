@@ -92,6 +92,19 @@ which are the start and end positions of the expanded region.")
 (defvar-local dynexp--last-expanded-abbrev nil
   "The last abbrev that was expanded using dynexp.")
 
+;;;###autoload
+(define-minor-mode dynexp-mode
+  "Expand abbrevs with SPC and move through dynexp placeholders with TAB.
+Enabling this mode also enables `abbrev-mode'.  Disabling it does not
+disable `abbrev-mode', so ordinary abbrev expansion remains available."
+  :lighter " Dynexp"
+  :keymap (let ((map (make-sparse-keymap)))
+            (define-key map (kbd "SPC") #'dynexp-space)
+            (define-key map (kbd "TAB") #'dynexp-next)
+            map)
+  (when dynexp-mode
+    (abbrev-mode 1)))
+
 (defun dynexp--inline-math-delimiters ()
   "Return a cons cell (OPEN . CLOSE) for inline math delimiters."
   (pcase dynexp-math-delimiters
