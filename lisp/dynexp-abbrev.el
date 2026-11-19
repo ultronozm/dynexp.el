@@ -2209,6 +2209,7 @@ F(b)-F(a)=\\int^b_af(x)\\, dx
    ("sld" "\\mathrm{SL}_d" dynexp-surround-with-dollars-unless-texmathp)
    ("sln" "\\mathrm{SL}_n" dynexp-surround-with-dollars-unless-texmathp)
    ("slm" "\\mathrm{SL}_m" dynexp-surround-with-dollars-unless-texmathp)
+   ("tsl2" "\\widetilde{\\mathrm{SL}}_2" dynexp-surround-with-dollars-unless-texmathp)
    ("liesl" "\\mathfrak{s l}" dynexp-surround-with-dollars-unless-texmathp)
    ("liesl2" "\\mathfrak{s l}_2" dynexp-surround-with-dollars-unless-texmathp)
    ("liesl3" "\\mathfrak{s l}_3" dynexp-surround-with-dollars-unless-texmathp)
